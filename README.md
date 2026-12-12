@@ -26,7 +26,11 @@
 ```
 llm-fraud-detection-rag/
 ├── 00_setup_check.ipynb ...  # Kaggle 노트북 (Kaggle GitHub 연동이 루트에 저장, 번호로 정렬)
-├── src/                      # 재사용 함수 (피처 파이프라인 등)
+├── src/                      # 재사용 함수 (01-feature-pipeline에서 이전)
+│   ├── data.py               #   로드/병합, 시간 분할
+│   ├── features.py           #   상태 없는 피처 + 시점 기준 피처, base.parquet 캐시
+│   ├── transformers.py       #   train fit 변환 (MissingHandler, VCorrSelector, VGroupPCA, FeaturePipeline)
+│   └── feature_sets.py       #   고정 제외 목록 + 실험별 입력 컬럼 목록 (feature_set)
 └── docs/                     # 설계 문서, 실험 기록
 ```
 
